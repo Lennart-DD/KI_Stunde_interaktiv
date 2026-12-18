@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eine Stunde gespart: Wohin fließt sie?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#F6F3EE,#141A23);--card:light-dark(#FFFFFF,#1E2632);--ink:light-dark(#1E2A3A,#ECE7DF);--muted:light-dark(#5A6575,#A7B0BD);--gold:light-dark(#8A6A3B,#D2B07A);--navy:light-dark(#1E2A3A,#0B1018);--green:light-dark(#2E7D5B,#6CC39B);--blue:light-dark(#3A5F8A,#8FB3DD);--amber:light-dark(#A86A12,#E7B567);--line:light-dark(#E3DED5,#2C3644)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Inter",system-ui,sans-serif;overflow-x:clip}
+main{max-width:1080px;margin:0 auto;padding:48px clamp(16px,6vw,64px) 32px}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<style>
+.kicker{font-size:clamp(14px,2vw,20px);font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
+h1{font-size:clamp(34px,5.6vw,58px);line-height:1.05;letter-spacing:-.02em;margin:12px 0 0;font-weight:700}
+.sub{font-size:clamp(16px,2.1vw,21px);color:var(--muted);margin:14px 0 0}
+.lbl{font-size:15px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);margin:26px 0 10px 2px}
+.inputs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.15fr);gap:10px}
+@media(max-width:760px){.inputs{grid-template-columns:minmax(0,1fr)}}
+.in{background:var(--card);border-radius:14px;padding:12px 16px;box-shadow:inset 0 0 0 1px var(--line)}
+.in label{display:block;font-size:14px;color:var(--muted);line-height:1.3}
+.in output{display:block;font-size:24px;font-weight:700;margin:2px 0 4px}
+input[type=range]{width:100%;accent-color:var(--navy);height:28px;margin:0}
+.total{background:var(--navy);color:#F6F3EE;border-radius:14px;padding:12px 18px;display:flex;flex-direction:column;justify-content:center}
+.total b{font-size:clamp(28px,3.8vw,38px);line-height:1.05}
+.total span{font-size:14px;color:#C9D1DC;margin-top:4px;line-height:1.3}
+</style>
+<div class="kicker">Kirche &amp; Wohlfahrt · KI &amp; Arbeit</div>
+<h1>Eine Stunde gespart:<br>Wohin fließt sie?</h1>
+<p class="sub">Ein Gedankenexperiment. KI spart Dokumentationszeit. Ihr entscheidet, wem die Zeit gehört.</p>
+
+<div class="lbl">1 · Euer Szenario</div>
+<div class="inputs">
+  <div class="in"><label for="n">Pflegekräfte</label><output id="nO"></output><input type="range" id="n" min="10" max="500" step="10" value="80"></div>
+  <div class="in"><label for="m">Gesparte Minuten pro Schicht</label><output id="mO"></output><input type="range" id="m" min="10" max="90" step="5" value="60"></div>
+  <div class="in"><label for="s">Schichten pro Person und Jahr</label><output id="sO"></output><input type="range" id="s" min="100" max="240" step="10" value="220"></div>
+  <div class="total"><b id="tot"></b><span>Stunden pro Jahr, die frei werden</span></div>
+</div>
+
+<style>
+.split{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 16px;align-items:end}
+.presets{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.presets button{border:0;border-radius:999px;padding:9px 16px;min-height:44px;font-size:15px;font-weight:600;background:var(--card);color:var(--muted);cursor:pointer;box-shadow:inset 0 0 0 1px var(--line)}
+.presets button:hover{color:var(--ink)}
+.bar{display:flex;height:34px;border-radius:10px;overflow:hidden;margin-top:6px}
+.bar div{transition:width .2s;display:flex;align-items:center;justify-content:center;color:#fff;font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden}
+.g{background:var(--green)}.b{background:var(--blue)}.a{background:var(--amber)}
+.flows{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+@media(max-width:760px){.flows{grid-template-columns:minmax(0,1fr)}.split{grid-template-columns:minmax(0,1fr)}.presets{justify-content:flex-start}}
+.fl{background:var(--card);border-radius:14px;padding:14px 16px;border-top:7px solid var(--c);box-shadow:0 1px 0 rgba(30,42,58,.06)}
+.fl.g{--c:var(--green);background:var(--card)}.fl.b{--c:var(--blue);background:var(--card)}.fl.a{--c:var(--amber);background:var(--card)}
+.fl h3{margin:0;font-size:18px;line-height:1.25}
+.fl .q{font-size:14px;color:var(--muted)}
+.fl .pct{font-size:24px;font-weight:700;color:var(--c);margin-top:6px}
+.fl input{accent-color:var(--c)}
+.fl .h{font-size:22px;font-weight:700;margin-top:4px}
+.fl .eq{font-size:15px;color:var(--muted);line-height:1.35;margin-top:2px}
+</style>
+<div class="split">
+  <div class="lbl" style="margin-bottom:0">2 · Wohin fließt die Zeit?</div>
+  <div class="presets" role="group" aria-label="Vorlagen">
+    <button data-p="70,20,10">Mehr Zeit für Menschen</button>
+    <button data-p="20,60,20">Entlastung fürs Team</button>
+    <button data-p="10,15,75">Sparkurs</button>
+  </div>
+</div>
+<div class="bar" id="bar" aria-hidden="true"><div class="g" id="bg"></div><div class="b" id="bb"></div><div class="a" id="ba"></div></div>
+<div class="flows">
+  <div class="fl g"><h3>Bewohner &amp; Klienten</h3><div class="q">Mehr Zeit für Menschen</div><div class="pct" id="pg"></div><input type="range" id="rg" min="0" max="100" aria-label="Anteil Bewohner und Klienten"><div class="h" id="hg"></div><div class="eq" id="eg"></div></div>
+  <div class="fl b"><h3>Pflegekräfte</h3><div class="q">Weniger Überstunden und Druck</div><div class="pct" id="pb"></div><input type="range" id="rb" min="0" max="100" aria-label="Anteil Pflegekräfte"><div class="h" id="hb"></div><div class="eq" id="eb"></div></div>
+  <div class="fl a"><h3>Budget</h3><div class="q">Einsparung beim Personal</div><div class="pct" id="pa"></div><input type="range" id="ra" min="0" max="100" aria-label="Anteil Budget"><div class="h" id="ha"></div><div class="eq" id="ea"></div></div>
+</div>
+
+<style>
+.verdict{margin-top:18px;background:var(--navy);color:#F6F3EE;border-radius:18px;padding:22px 26px}
+.verdict .t{font-size:clamp(21px,2.8vw,27px);font-weight:700;line-height:1.2}
+.verdict .d{color:#C9D1DC;margin-top:8px;font-size:17px;line-height:1.45}
+.verdict .ask{color:#D2B07A;font-weight:600;margin-top:12px;font-size:17px}
+footer{display:flex;justify-content:space-between;align-items:flex-end;gap:12px 24px;margin-top:16px;font-size:14px;color:var(--muted)}
+footer span{flex:1}
+@media(max-width:600px){footer{flex-direction:column;align-items:flex-start}}
+footer b{color:var(--ink);font-weight:600;font-size:15px}
+</style>
+<section class="verdict" aria-live="polite"><div class="t" id="vt"></div><div class="d" id="vd"></div><div class="ask">Und wie würdet ihr entscheiden?</div></section>
+<footer><span>Gedankenexperiment mit vereinfachten Annahmen: 1.600 Netto-Arbeitsstunden je Vollzeitstelle und Jahr, Gespräche à 15 Minuten.</span><b>Lennart Grau</b></footer>
+</main>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const fmt=(x,d=0)=>x.toLocaleString("de-DE",{maximumFractionDigits:d,minimumFractionDigits:d});
+let p=[40,30,30];
+const R=[$("rg"),$("rb"),$("ra")];
+function setShare(i,v){
+  v=Math.max(0,Math.min(100,Math.round(v)));
+  const o=[0,1,2].filter(k=>k!==i),rest=100-v,os=p[o[0]]+p[o[1]];
+  let a=os?Math.round(rest*p[o[0]]/os):Math.round(rest/2);
+  p[i]=v;p[o[0]]=a;p[o[1]]=rest-a;
+}
+function render(){
+  const n=+$("n").value,m=+$("m").value,s=+$("s").value,H=n*m/60*s;
+  $("nO").textContent=fmt(n);$("mO").textContent=fmt(m)+" Min.";$("sO").textContent=fmt(s);
+  $("tot").textContent=fmt(H);
+  const h=p.map(x=>H*x/100);
+  [["bg",0],["bb",1],["ba",2]].forEach(([id,i])=>{$(id).style.width=p[i]+"%";$(id).textContent=p[i]>=9?p[i]+" %":"";});
+  ["pg","pb","pa"].forEach((id,i)=>$(id).textContent=p[i]+" %");
+  R.forEach((r,i)=>r.value=p[i]);
+  ["hg","hb","ha"].forEach((id,i)=>$(id).textContent=fmt(h[i])+" Std. im Jahr");
+  $("eg").textContent=`entspricht rund ${fmt(h[0]*4/365)} zusätzlichen 15-Minuten-Gesprächen pro Tag`;
+  $("eb").textContent=`entspricht rund ${fmt(h[1]/n)} Stunden weniger pro Pflegekraft, also etwa ${fmt(h[1]/n/8)} Schichten`;
+  $("ea").textContent=`entspricht rechnerisch ${fmt(h[2]/1600,1)} Vollzeitstellen, die nicht nachbesetzt werden`;
+  let t,d;
+  if(p[2]>=50){t="Sparkurs";d="Die KI rechnet sich schnell. Im Alltag der Pflege kommt allerdings wenig an, und das merken Mitarbeitende meistens ziemlich genau.";}
+  else if(p[0]>=50){t="Mehr Zeit für Menschen";d="Die Entlastung kommt direkt bei Bewohnern und Klienten an. Bezahlt werden muss die KI dann aber an anderer Stelle.";}
+  else if(p[1]>=50){t="Entlastung fürs Team";d="Weniger Überstunden, weniger Druck. Das hilft, Personal zu halten, und das ist im Fachkräftemangel viel wert.";}
+  else{t="Ein Mix";d="Jeder bekommt etwas ab. Spannend ist nur, ob das bewusst entschieden wird oder einfach so passiert.";}
+  $("vt").textContent=t;$("vd").textContent=d;
+}
+["n","m","s"].forEach(id=>$(id).addEventListener("input",render));
+R.forEach((r,i)=>r.addEventListener("input",()=>{setShare(i,+r.value);render();}));
+document.querySelectorAll(".presets button").forEach(b=>b.addEventListener("click",()=>{p=b.dataset.p.split(",").map(Number);render();}));
+render();
+}
+</script>
+</body>
+</html>
